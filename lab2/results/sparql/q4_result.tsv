@@ -1,0 +1,3 @@
+projectLabel	issueCount	totalHours	averageHours
+"Проект Альфа"@ru	"5"^^integer	"43.0"^^decimal	"8.6"^^decimal
+"Проект Бета"@ru	"4"^^integer	"15.0"^^decimal	"3.75"^^decimal

@@ -1,0 +1,24 @@
+PREFIX it:   <http://www.ostis.net/ontology/issue-tracking#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+# Информационная потребность: открытые и находящиеся в работе ошибки
+# с высоким или критическим приоритетом.
+# Конструкции: FILTER, сравнение, строковые функции, проверка типа значения.
+SELECT ?issueKey ?title ?priorityLabel ?statusLabel
+WHERE {
+    ?issue a it:Bug ;
+           it:issueKey ?issueKey ;
+           it:title ?title ;
+           it:hasPriority ?priority ;
+           it:hasStatus ?status .
+    ?priority it:priorityLevel ?level ;
+              rdfs:label ?priorityLabel .
+    ?status rdfs:label ?statusLabel .
+    FILTER(?level >= 3)
+    FILTER(?status IN (it:Open, it:InProgress))
+    FILTER(isLiteral(?issueKey) && datatype(?level) = xsd:integer)
+    FILTER(STRSTARTS(?issueKey, "OSTIS-"))
+    FILTER(LANG(?priorityLabel) = "ru" && LANG(?statusLabel) = "ru")
+}
+ORDER BY DESC(?level) ?issueKey

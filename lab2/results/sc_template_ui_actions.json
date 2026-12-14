@@ -1,0 +1,83 @@
+[
+  {
+    "id": "T1",
+    "label": "Шаблон поиска всех ошибок",
+    "project": null,
+    "template_addr": 67831,
+    "argument_arc": null,
+    "action_addr": 526566,
+    "result_addr": 526630
+  },
+  {
+    "id": "T2",
+    "label": "Шаблон поиска пар блокирующих ошибок",
+    "project": null,
+    "template_addr": 67832,
+    "argument_arc": null,
+    "action_addr": 526692,
+    "result_addr": 526756
+  },
+  {
+    "id": "T3",
+    "label": "Шаблон поиска ошибок с исполнителем, статусом и приоритетом",
+    "project": null,
+    "template_addr": 67834,
+    "argument_arc": null,
+    "action_addr": 526791,
+    "result_addr": 526855
+  },
+  {
+    "id": "T4+",
+    "label": "Шаблон поиска семантической окрестности заданного проекта",
+    "project": "ProjectAlpha",
+    "template_addr": 67836,
+    "argument_arc": 259096,
+    "action_addr": 526924,
+    "result_addr": 526988
+  },
+  {
+    "id": "T4-",
+    "label": "Шаблон поиска семантической окрестности заданного проекта",
+    "project": "ProjectGamma",
+    "template_addr": 67836,
+    "argument_arc": 259112,
+    "action_addr": 527065,
+    "result_addr": 527129
+  },
+  {
+    "id": "T5+",
+    "label": "Шаблон поиска задач и ошибок заданного проекта",
+    "project": "ProjectAlpha",
+    "template_addr": 67835,
+    "argument_arc": 259096,
+    "action_addr": 527159,
+    "result_addr": 527223
+  },
+  {
+    "id": "T5-",
+    "label": "Шаблон поиска задач и ошибок заданного проекта",
+    "project": "ProjectGamma",
+    "template_addr": 67835,
+    "argument_arc": 259112,
+    "action_addr": 527286,
+    "result_addr": 527350
+  },
+  {
+    "id": "T6+",
+    "label": "Шаблон поиска открытых критических ошибок проекта, блокирующих другие ошибки",
+    "project": "ProjectAlpha",
+    "template_addr": 67833,
+    "argument_arc": 259096,
+    "action_addr": 527380,
+    "result_addr": 527444
+  },
+  {
+    "id": "T6-",
+    "label": "Шаблон поиска открытых критических ошибок проекта, блокирующих другие ошибки",
+    "project": "ProjectGamma",
+    "template_addr": 67833,
+    "argument_arc": 259112,
+    "action_addr": 527497,
+    "result_addr": 527561
+  }
+]

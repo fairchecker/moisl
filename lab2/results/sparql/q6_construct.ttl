@@ -1,0 +1,7 @@
+@prefix ns1: <http://www.ostis.net/ontology/issue-tracking#> .
+
+ns1:Issue101 ns1:blocks ns1:Issue102 ;
+    ns1:title "Падение при входе в систему"@ru .
+
+ns1:Issue102 ns1:title "Ошибка отображения профиля пользователя"@ru .
+

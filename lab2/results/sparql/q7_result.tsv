@@ -1,0 +1,4 @@
+typeLabel	issueCount
+"Ошибка"@ru	"5"^^integer
+"Задача"@ru	"3"^^integer
+"Функциональность"@ru	"1"^^integer

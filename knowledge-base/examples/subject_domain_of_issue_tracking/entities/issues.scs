@@ -1,0 +1,302 @@
+// ============================================================================
+// ПРЕДМЕТНАЯ ОБЛАСТЬ: система отслеживания ошибок и задач (вариант 70)
+// Экземпляры задач, ошибок и функциональных возможностей
+// ============================================================================
+
+// ------------------------------- Ошибки ------------------------------------
+
+Bug101
+<- concept_bug;
+<- concept_critical_bug;
+<- concept_issue;
+=> nrel_issue_key:
+    [OSTIS-101];
+=> nrel_title:
+    [Падение при входе в систему]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_description:
+    [Приложение аварийно завершается после ввода корректных учётных данных.]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_created_on:
+    [2026-11-01];
+=> nrel_due_date:
+    [2026-11-10];
+=> nrel_estimate_hours:
+    [8.0];
+=> nrel_in_project:
+    ProjectAlpha;
+=> nrel_blocks:
+    Bug102;
+=> nrel_has_comment:
+    Comment1;
+    Comment2;
+-> rrel_assignee:
+    UserIvanov;
+-> rrel_reporter:
+    UserPetrova;
+=> nrel_status:
+    StatusOpen;
+=> nrel_priority:
+    PriorityCritical;
+-> rrel_sprint:
+    Sprint1;;
+
+Bug102
+<- concept_bug;
+<- concept_issue;
+=> nrel_issue_key:
+    [OSTIS-102];
+=> nrel_title:
+    [Ошибка отображения профиля пользователя]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_description:
+    [В профиле не отображаются последние изменения.]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_created_on:
+    [2026-11-02];
+=> nrel_estimate_hours:
+    [5.0];
+=> nrel_in_project:
+    ProjectAlpha;
+-> rrel_assignee:
+    UserSidorov;
+-> rrel_reporter:
+    UserIvanov;
+=> nrel_status:
+    StatusInProgress;
+=> nrel_priority:
+    PriorityHigh;
+-> rrel_sprint:
+    Sprint1;;
+
+Bug103
+<- concept_bug;
+<- concept_issue;
+=> nrel_issue_key:
+    [OSTIS-103];
+=> nrel_title:
+    [Дублирование результатов поиска]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_description:
+    [Поиск возвращает одну и ту же запись несколько раз.]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_created_on:
+    [2026-11-03];
+=> nrel_estimate_hours:
+    [3.0];
+=> nrel_in_project:
+    ProjectBeta;
+-> rrel_reporter:
+    UserKozlov;
+=> nrel_status:
+    StatusOpen;
+=> nrel_priority:
+    PriorityMedium;;
+
+Bug104
+<- concept_bug;
+<- concept_critical_bug;
+<- concept_issue;
+=> nrel_issue_key:
+    [OSTIS-104];
+=> nrel_title:
+    [Утечка памяти в фоновом процессе]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_description:
+    [Потребление памяти растёт после длительной работы.]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_created_on:
+    [2026-11-04];
+=> nrel_due_date:
+    [2026-11-20];
+=> nrel_estimate_hours:
+    [5.0];
+=> nrel_in_project:
+    ProjectBeta;
+-> rrel_assignee:
+    UserPetrova;
+-> rrel_reporter:
+    UserSidorov;
+=> nrel_status:
+    StatusResolved;
+=> nrel_priority:
+    PriorityCritical;;
+
+Bug105
+<- concept_bug;
+<- concept_issue;
+=> nrel_issue_key:
+    [OSTIS-105];
+=> nrel_title:
+    [Повторное сообщение об ошибке поиска]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_description:
+    [Дубликат ошибки OSTIS-103.]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_created_on:
+    [2026-11-05];
+=> nrel_estimate_hours:
+    [1.0];
+=> nrel_in_project:
+    ProjectBeta;
+=> nrel_duplicates:
+    Bug103;
+-> rrel_reporter:
+    UserNovikov;
+=> nrel_status:
+    StatusDuplicate;
+=> nrel_priority:
+    PriorityLow;;
+
+// ------------------------------- Задачи ------------------------------------
+
+Task201
+<- concept_task;
+<- concept_issue;
+=> nrel_issue_key:
+    [OSTIS-201];
+=> nrel_title:
+    [Добавить экспорт отчётов]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_description:
+    [Экспорт списка задач в CSV и PDF.]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_created_on:
+    [2026-11-05];
+=> nrel_due_date:
+    [2026-12-01];
+=> nrel_estimate_hours:
+    [16.0];
+=> nrel_in_project:
+    ProjectAlpha;
+=> nrel_has_comment:
+    Comment3;
+-> rrel_assignee:
+    UserKozlov;
+-> rrel_reporter:
+    UserIvanov;
+=> nrel_status:
+    StatusInProgress;
+=> nrel_priority:
+    PriorityHigh;
+-> rrel_sprint:
+    Sprint2;;
+
+Task202
+<- concept_task;
+<- concept_issue;
+=> nrel_issue_key:
+    [OSTIS-202];
+=> nrel_title:
+    [Обновить документацию API]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_description:
+    [Описать новые методы работы с задачами.]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_created_on:
+    [2026-11-06];
+=> nrel_estimate_hours:
+    [4.0];
+=> nrel_in_project:
+    ProjectAlpha;
+-> rrel_reporter:
+    UserIvanov;
+=> nrel_status:
+    StatusOpen;
+=> nrel_priority:
+    PriorityLow;
+-> rrel_sprint:
+    Sprint2;;
+
+Task203
+<- concept_task;
+<- concept_issue;
+=> nrel_issue_key:
+    [OSTIS-203];
+=> nrel_title:
+    [Настроить CI-конвейер]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_description:
+    [Автоматическая сборка и запуск тестов.]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_created_on:
+    [2026-11-07];
+=> nrel_estimate_hours:
+    [6.0];
+=> nrel_in_project:
+    ProjectBeta;
+-> rrel_assignee:
+    UserIvanov;
+-> rrel_reporter:
+    UserSidorov;
+=> nrel_status:
+    StatusClosed;
+=> nrel_priority:
+    PriorityMedium;;
+
+// -------------------------- Функциональные возможности ---------------------
+
+Feature301
+<- concept_feature;
+<- concept_task;
+<- concept_issue;
+=> nrel_issue_key:
+    [OSTIS-301];
+=> nrel_title:
+    [Тёмная тема интерфейса]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_description:
+    [Добавить переключатель светлой и тёмной темы.]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_created_on:
+    [2026-11-08];
+=> nrel_estimate_hours:
+    [10.0];
+=> nrel_in_project:
+    ProjectAlpha;
+-> rrel_assignee:
+    UserPetrova;
+-> rrel_reporter:
+    UserKozlov;
+=> nrel_status:
+    StatusOpen;
+=> nrel_priority:
+    PriorityMedium;
+-> rrel_sprint:
+    Sprint2;;

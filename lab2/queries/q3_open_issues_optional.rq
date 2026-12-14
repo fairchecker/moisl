@@ -1,0 +1,25 @@
+PREFIX it:   <http://www.ostis.net/ontology/issue-tracking#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Информационная потребность: все открытые задачи/ошибки с необязательными
+# сведениями об исполнителе и спринте (в том числе без исполнителя и спринта).
+# Конструкции: OPTIONAL, необязательные части графового шаблона.
+SELECT ?issueKey ?title ?assigneeLabel ?sprintLabel
+WHERE {
+    ?issue a it:Issue ;
+           it:issueKey ?issueKey ;
+           it:title ?title ;
+           it:hasStatus ?status .
+    FILTER(?status = it:Open)
+    OPTIONAL {
+        ?issue it:assignedTo ?assignee .
+        ?assignee rdfs:label ?assigneeLabel .
+        FILTER(LANG(?assigneeLabel) = "ru")
+    }
+    OPTIONAL {
+        ?issue it:partOfSprint ?sprint .
+        ?sprint rdfs:label ?sprintLabel .
+        FILTER(LANG(?sprintLabel) = "ru")
+    }
+}
+ORDER BY ?issueKey

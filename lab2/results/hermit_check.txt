@@ -1,0 +1,3 @@
+Consistent: true
+Instances: [<http://www.ostis.net/ontology/issue-tracking#Issue104>, <http://www.ostis.net/ontology/issue-tracking#Issue101>]
+Superclasses: [<http://www.ostis.net/ontology/issue-tracking#Issue>, owl:Thing, <http://www.ostis.net/ontology/issue-tracking#Bug>]

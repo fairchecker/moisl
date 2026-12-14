@@ -1,0 +1,21 @@
+PREFIX it:   <http://www.ostis.net/ontology/issue-tracking#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Информационная потребность: распределение экземпляров по конкретным
+# подклассам класса Issue с использованием иерархии классов.
+# Конструкции: свойство с транзитивным замыканием rdfs:subClassOf*, GROUP BY.
+SELECT ?typeLabel (COUNT(?issue) AS ?issueCount)
+WHERE {
+    ?issue a ?type .
+    ?type rdfs:subClassOf* it:Issue .
+    FILTER(?type != it:Issue)
+    FILTER NOT EXISTS {
+        ?issue a ?subType .
+        ?subType rdfs:subClassOf ?type .
+        FILTER(?subType != ?type)
+    }
+    ?type rdfs:label ?typeLabel .
+    FILTER(LANG(?typeLabel) = "ru")
+}
+GROUP BY ?type ?typeLabel
+ORDER BY DESC(?issueCount) ?typeLabel

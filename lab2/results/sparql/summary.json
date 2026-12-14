@@ -1,0 +1,74 @@
+[
+  {
+    "id": "q1",
+    "file": "q1_issues_with_assignees.rq",
+    "kind": "SELECT",
+    "need": "Какие задачи и ошибки закреплены за исполнителями и в каких проектах они выполняются?",
+    "rows": 6,
+    "query": "PREFIX it:   <http://www.ostis.net/ontology/issue-tracking#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\n# Информационная потребность: какие задачи и ошибки закреплены за исполнителями\n# и в каких проектах они выполняются.\n# Конструкции: SELECT, базовый графовый шаблон из связанных RDF-троек.\nSELECT ?issueKey ?title ?projectLabel ?assigneeLabel\nWHERE {\n    ?issue a it:Issue ;\n           it:issueKey ?issueKey ;\n           it:title ?title ;\n           it:inProject ?project ;\n           it:assignedTo ?assignee .\n    ?project rdfs:label ?projectLabel .\n    ?assignee rdfs:label ?assigneeLabel .\n    FILTER(LANG(?projectLabel) = \"ru\")\n    FILTER(LANG(?assigneeLabel) = \"ru\")\n}\nORDER BY ?issueKey\n",
+    "markdown": "| issueKey | title | projectLabel | assigneeLabel |\n|---|---|---|---|\n| OSTIS-101 | \"Падение при входе в систему\"@ru | \"Проект Альфа\"@ru | \"Иванов И.И.\"@ru |\n| OSTIS-102 | \"Ошибка отображения профиля пользователя\"@ru | \"Проект Альфа\"@ru | \"Сидоров С.С.\"@ru |\n| OSTIS-104 | \"Утечка памяти в фоновом процессе\"@ru | \"Проект Бета\"@ru | \"Петрова П.П.\"@ru |\n| OSTIS-201 | \"Добавить экспорт отчётов\"@ru | \"Проект Альфа\"@ru | \"Козлов К.К.\"@ru |\n| OSTIS-203 | \"Настроить CI-конвейер\"@ru | \"Проект Бета\"@ru | \"Иванов И.И.\"@ru |\n| OSTIS-301 | \"Тёмная тема интерфейса\"@ru | \"Проект Альфа\"@ru | \"Петрова П.П.\"@ru |\n"
+  },
+  {
+    "id": "q2",
+    "file": "q2_open_bugs_filter.rq",
+    "kind": "SELECT",
+    "need": "Какие открытые или находящиеся в работе ошибки имеют высокий или критический приоритет?",
+    "rows": 2,
+    "query": "PREFIX it:   <http://www.ostis.net/ontology/issue-tracking#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>\n\n# Информационная потребность: открытые и находящиеся в работе ошибки\n# с высоким или критическим приоритетом.\n# Конструкции: FILTER, сравнение, строковые функции, проверка типа значения.\nSELECT ?issueKey ?title ?priorityLabel ?statusLabel\nWHERE {\n    ?issue a it:Bug ;\n           it:issueKey ?issueKey ;\n           it:title ?title ;\n           it:hasPriority ?priority ;\n           it:hasStatus ?status .\n    ?priority it:priorityLevel ?level ;\n              rdfs:label ?priorityLabel .\n    ?status rdfs:label ?statusLabel .\n    FILTER(?level >= 3)\n    FILTER(?status IN (it:Open, it:InProgress))\n    FILTER(isLiteral(?issueKey) && datatype(?level) = xsd:integer)\n    FILTER(STRSTARTS(?issueKey, \"OSTIS-\"))\n    FILTER(LANG(?priorityLabel) = \"ru\" && LANG(?statusLabel) = \"ru\")\n}\nORDER BY DESC(?level) ?issueKey\n",
+    "markdown": "| issueKey | title | priorityLabel | statusLabel |\n|---|---|---|---|\n| OSTIS-101 | \"Падение при входе в систему\"@ru | \"Критический\"@ru | \"Открыта\"@ru |\n| OSTIS-102 | \"Ошибка отображения профиля пользователя\"@ru | \"Высокий\"@ru | \"В работе\"@ru |\n"
+  },
+  {
+    "id": "q3",
+    "file": "q3_open_issues_optional.rq",
+    "kind": "SELECT",
+    "need": "Какие открытые задачи и ошибки не имеют исполнителя или спринта?",
+    "rows": 4,
+    "query": "PREFIX it:   <http://www.ostis.net/ontology/issue-tracking#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\n# Информационная потребность: все открытые задачи/ошибки с необязательными\n# сведениями об исполнителе и спринте (в том числе без исполнителя и спринта).\n# Конструкции: OPTIONAL, необязательные части графового шаблона.\nSELECT ?issueKey ?title ?assigneeLabel ?sprintLabel\nWHERE {\n    ?issue a it:Issue ;\n           it:issueKey ?issueKey ;\n           it:title ?title ;\n           it:hasStatus ?status .\n    FILTER(?status = it:Open)\n    OPTIONAL {\n        ?issue it:assignedTo ?assignee .\n        ?assignee rdfs:label ?assigneeLabel .\n        FILTER(LANG(?assigneeLabel) = \"ru\")\n    }\n    OPTIONAL {\n        ?issue it:partOfSprint ?sprint .\n        ?sprint rdfs:label ?sprintLabel .\n        FILTER(LANG(?sprintLabel) = \"ru\")\n    }\n}\nORDER BY ?issueKey\n",
+    "markdown": "| issueKey | title | assigneeLabel | sprintLabel |\n|---|---|---|---|\n| OSTIS-101 | \"Падение при входе в систему\"@ru | \"Иванов И.И.\"@ru | \"Спринт 1\"@ru |\n| OSTIS-103 | \"Дублирование результатов поиска\"@ru | — | — |\n| OSTIS-202 | \"Обновить документацию API\"@ru | — | \"Спринт 2\"@ru |\n| OSTIS-301 | \"Тёмная тема интерфейса\"@ru | \"Петрова П.П.\"@ru | \"Спринт 2\"@ru |\n"
+  },
+  {
+    "id": "q4",
+    "file": "q4_issue_stats_by_project.rq",
+    "kind": "SELECT",
+    "need": "Какова сводка по проектам: количество задач, суммарная и средняя оценка трудозатрат?",
+    "rows": 2,
+    "query": "PREFIX it:   <http://www.ostis.net/ontology/issue-tracking#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\n# Информационная потребность: сводка по проектам — количество задач,\n# суммарная и средняя оценка трудозатрат.\n# Конструкции: COUNT, SUM, AVG, GROUP BY, HAVING.\nSELECT ?projectLabel (COUNT(?issue) AS ?issueCount)\n       (SUM(?estimate) AS ?totalHours)\n       (AVG(?estimate) AS ?averageHours)\nWHERE {\n    ?issue a it:Issue ;\n           it:inProject ?project .\n    ?project rdfs:label ?projectLabel .\n    FILTER(LANG(?projectLabel) = \"ru\")\n    OPTIONAL { ?issue it:estimateHours ?estimate }\n}\nGROUP BY ?project ?projectLabel\nHAVING (COUNT(?issue) >= 2)\nORDER BY DESC(?issueCount) ?projectLabel\n",
+    "markdown": "| projectLabel | issueCount | totalHours | averageHours |\n|---|---|---|---|\n| \"Проект Альфа\"@ru | \"5\"^^integer | \"43.0\"^^decimal | \"8.6\"^^decimal |\n| \"Проект Бета\"@ru | \"4\"^^integer | \"15.0\"^^decimal | \"3.75\"^^decimal |\n"
+  },
+  {
+    "id": "q5",
+    "file": "q5_ask_critical_open_bug.rq",
+    "kind": "ASK",
+    "need": "Существует ли открытая критическая ошибка в проекте Alpha?",
+    "rows": 1,
+    "query": "PREFIX it: <http://www.ostis.net/ontology/issue-tracking#>\n\n# Информационная потребность: существует ли открытая критическая ошибка\n# в проекте Alpha.\n# Конструкции: ASK.\nASK {\n    ?bug a it:Bug ;\n         it:inProject it:ProjectAlpha ;\n         it:hasPriority it:Critical ;\n         it:hasStatus it:Open .\n}\n",
+    "markdown": "**ASK:** `True`\n"
+  },
+  {
+    "id": "q6",
+    "file": "q6_construct_blocking.rq",
+    "kind": "CONSTRUCT",
+    "need": "Построить RDF-фрагмент графа блокировок между ошибками.",
+    "rows": 3,
+    "query": "PREFIX it:   <http://www.ostis.net/ontology/issue-tracking#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\n# Информационная потребность: построить RDF-фрагмент графа блокировок —\n# какие ошибки блокируют другие ошибки.\n# Конструкции: CONSTRUCT, FILTER, строковые функции.\nCONSTRUCT {\n    ?issue it:blocks ?blocked .\n    ?issue it:title ?issueTitle .\n    ?blocked it:title ?blockedTitle .\n}\nWHERE {\n    ?issue it:blocks ?blocked ;\n           it:issueKey ?issueKey ;\n           it:title ?issueTitle .\n    ?blocked it:issueKey ?blockedKey ;\n             it:title ?blockedTitle .\n    FILTER(LANG(?issueTitle) = \"ru\")\n    FILTER(LANG(?blockedTitle) = \"ru\")\n    FILTER(STRSTARTS(?issueKey, \"OSTIS-\"))\n    FILTER(STRSTARTS(?blockedKey, \"OSTIS-\"))\n}\n",
+    "markdown": "```turtle\n@prefix ns1: <http://www.ostis.net/ontology/issue-tracking#> .\n\nns1:Issue101 ns1:blocks ns1:Issue102 ;\n    ns1:title \"Падение при входе в систему\"@ru .\n\nns1:Issue102 ns1:title \"Ошибка отображения профиля пользователя\"@ru .\n\n```\n"
+  },
+  {
+    "id": "q7",
+    "file": "q7_issue_types_hierarchy.rq",
+    "kind": "SELECT",
+    "need": "Как распределяются задачи и ошибки по конкретным подклассам Issue?",
+    "rows": 3,
+    "query": "PREFIX it:   <http://www.ostis.net/ontology/issue-tracking#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\n# Информационная потребность: распределение экземпляров по конкретным\n# подклассам класса Issue с использованием иерархии классов.\n# Конструкции: свойство с транзитивным замыканием rdfs:subClassOf*, GROUP BY.\nSELECT ?typeLabel (COUNT(?issue) AS ?issueCount)\nWHERE {\n    ?issue a ?type .\n    ?type rdfs:subClassOf* it:Issue .\n    FILTER(?type != it:Issue)\n    FILTER NOT EXISTS {\n        ?issue a ?subType .\n        ?subType rdfs:subClassOf ?type .\n        FILTER(?subType != ?type)\n    }\n    ?type rdfs:label ?typeLabel .\n    FILTER(LANG(?typeLabel) = \"ru\")\n}\nGROUP BY ?type ?typeLabel\nORDER BY DESC(?issueCount) ?typeLabel\n",
+    "markdown": "| typeLabel | issueCount |\n|---|---|\n| \"Ошибка\"@ru | \"5\"^^integer |\n| \"Задача\"@ru | \"3\"^^integer |\n| \"Функциональность\"@ru | \"1\"^^integer |\n"
+  },
+  {
+    "id": "q8",
+    "file": "q8_inferred_critical_bugs.rq",
+    "kind": "SELECT",
+    "need": "Какие ошибки являются критическими по результатам логического вывода?",
+    "rows": 2,
+    "query": "PREFIX it:   <http://www.ostis.net/ontology/issue-tracking#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n\n# Информационная потребность: найти критически важные ошибки.\n# Класс it:CriticalBug не указан явно в данных: он выводится reasoner'ом\n# из определения эквивалентности (Bug & hasPriority value Critical).\n# Запрос выполняется по графу после логического вывода.\nSELECT ?issueKey ?title ?priorityLabel\nWHERE {\n    ?issue a it:CriticalBug ;\n           it:issueKey ?issueKey ;\n           it:title ?title ;\n           it:hasPriority ?priority .\n    ?priority rdfs:label ?priorityLabel .\n    FILTER(LANG(?priorityLabel) = \"ru\")\n}\nORDER BY ?issueKey\n",
+    "markdown": "| issueKey | title | priorityLabel |\n|---|---|---|\n| OSTIS-101 | \"Падение при входе в систему\"@ru | \"Критический\"@ru |\n| OSTIS-104 | \"Утечка памяти в фоновом процессе\"@ru | \"Критический\"@ru |\n"
+  }
+]

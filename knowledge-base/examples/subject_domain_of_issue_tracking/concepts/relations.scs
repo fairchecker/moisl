@@ -1,0 +1,260 @@
+// ============================================================================
+// ПРЕДМЕТНАЯ ОБЛАСТЬ: система отслеживания ошибок и задач (вариант 70)
+// Отношения предметной области
+// ============================================================================
+
+// ------------------------- Неролевые отношения -----------------------------
+
+nrel_issue_key
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [ключ задачи*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_issue;
+=> nrel_second_domain:
+    lang_ru;;
+
+nrel_title
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [название*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_issue;
+=> nrel_second_domain:
+    lang_ru;;
+
+nrel_description
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [описание*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_issue;
+=> nrel_second_domain:
+    lang_ru;;
+
+nrel_created_on
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [дата создания*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_issue;
+=> nrel_second_domain:
+    lang_ru;;
+
+nrel_due_date
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [срок*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_issue;
+=> nrel_second_domain:
+    lang_ru;;
+
+nrel_estimate_hours
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [оценка трудозатрат, ч*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_issue;
+=> nrel_second_domain:
+    concept_number;;
+
+nrel_comment_text
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [текст комментария*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_comment;
+=> nrel_second_domain:
+    lang_ru;;
+
+nrel_priority_level
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [уровень приоритета*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_priority;
+=> nrel_second_domain:
+    concept_number;;
+
+nrel_in_project
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [входит в проект*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_issue;
+=> nrel_second_domain:
+    concept_project;;
+
+nrel_blocks
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [блокирует*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_issue;
+=> nrel_second_domain:
+    concept_issue;;
+
+nrel_blocked_by
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [блокируется*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_issue;
+=> nrel_second_domain:
+    concept_issue;;
+
+nrel_duplicates
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [дублирует*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_issue;
+=> nrel_second_domain:
+    concept_issue;;
+
+nrel_related_to
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [связана с*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_issue;
+=> nrel_second_domain:
+    concept_issue;;
+
+nrel_has_comment
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [имеет комментарий*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_issue;
+=> nrel_second_domain:
+    concept_comment;;
+
+nrel_comment_author
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [автор комментария*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_comment;
+=> nrel_second_domain:
+    concept_user;;
+
+nrel_sprint_project
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [проект спринта*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_sprint;
+=> nrel_second_domain:
+    concept_project;;
+
+// -------------------------- Ролевые отношения ------------------------------
+
+rrel_assignee
+<- sc_node_role_relation;
+=> nrel_main_idtf:
+    [исполнитель']
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_issue;
+=> nrel_second_domain:
+    concept_user;;
+
+rrel_reporter
+<- sc_node_role_relation;
+=> nrel_main_idtf:
+    [автор задачи']
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_issue;
+=> nrel_second_domain:
+    concept_user;;
+
+nrel_status
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [имеет статус*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_issue;
+=> nrel_second_domain:
+    concept_status;;
+
+nrel_priority
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [имеет приоритет*]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_issue;
+=> nrel_second_domain:
+    concept_priority;;
+
+rrel_sprint
+<- sc_node_role_relation;
+=> nrel_main_idtf:
+    [спринт']
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_first_domain:
+    concept_issue;
+=> nrel_second_domain:
+    concept_sprint;;

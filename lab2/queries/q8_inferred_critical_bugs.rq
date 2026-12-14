@@ -1,0 +1,17 @@
+PREFIX it:   <http://www.ostis.net/ontology/issue-tracking#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Информационная потребность: найти критически важные ошибки.
+# Класс it:CriticalBug не указан явно в данных: он выводится reasoner'ом
+# из определения эквивалентности (Bug & hasPriority value Critical).
+# Запрос выполняется по графу после логического вывода.
+SELECT ?issueKey ?title ?priorityLabel
+WHERE {
+    ?issue a it:CriticalBug ;
+           it:issueKey ?issueKey ;
+           it:title ?title ;
+           it:hasPriority ?priority .
+    ?priority rdfs:label ?priorityLabel .
+    FILTER(LANG(?priorityLabel) = "ru")
+}
+ORDER BY ?issueKey

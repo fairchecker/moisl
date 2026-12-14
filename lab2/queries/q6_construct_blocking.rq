@@ -1,0 +1,22 @@
+PREFIX it:   <http://www.ostis.net/ontology/issue-tracking#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Информационная потребность: построить RDF-фрагмент графа блокировок —
+# какие ошибки блокируют другие ошибки.
+# Конструкции: CONSTRUCT, FILTER, строковые функции.
+CONSTRUCT {
+    ?issue it:blocks ?blocked .
+    ?issue it:title ?issueTitle .
+    ?blocked it:title ?blockedTitle .
+}
+WHERE {
+    ?issue it:blocks ?blocked ;
+           it:issueKey ?issueKey ;
+           it:title ?issueTitle .
+    ?blocked it:issueKey ?blockedKey ;
+             it:title ?blockedTitle .
+    FILTER(LANG(?issueTitle) = "ru")
+    FILTER(LANG(?blockedTitle) = "ru")
+    FILTER(STRSTARTS(?issueKey, "OSTIS-"))
+    FILTER(STRSTARTS(?blockedKey, "OSTIS-"))
+}

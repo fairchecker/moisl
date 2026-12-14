@@ -1,0 +1,182 @@
+// ============================================================================
+// ПРЕДМЕТНАЯ ОБЛАСТЬ: система отслеживания ошибок и задач (вариант 70)
+// sc-шаблоны с фиксированной стратегией поиска
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Шаблон 1. Экземпляры заданного класса: все ошибки с ключом и названием.
+// Фиксированные элементы: concept_bug, nrel_issue_key, nrel_title.
+// Переменные: .._bug, .._key, .._title.
+// ----------------------------------------------------------------------------
+@template_all_bugs = {
+    rrel_init_template: {
+        rrel_template: [*
+            .._bug <-_ concept_bug;;
+            nrel_issue_key _-> (.._bug _=> .._key);;
+            nrel_title _-> (.._bug _=> .._title);;
+        *]
+    } (* <- nrel_search_template;; *)
+};;
+@template_all_bugs
+<- nrel_fixed_search_strategy_template;
+=> nrel_main_idtf:
+    [Шаблон поиска всех ошибок]
+    (*
+        <- lang_ru;;
+    *);;
+
+// ----------------------------------------------------------------------------
+// Шаблон 2. Пары сущностей, связанных бинарным отношением nrel_blocks:
+// какая ошибка какую блокирует, с ключами обеих ошибок.
+// Фиксированные элементы: nrel_blocks, nrel_issue_key.
+// Переменные: .._issue, .._blocked, .._issue_key, .._blocked_key.
+// ----------------------------------------------------------------------------
+@template_blocking_pairs = {
+    rrel_init_template: {
+        rrel_template: [*
+            nrel_blocks _-> (.._issue _=> .._blocked);;
+            nrel_issue_key _-> (.._issue _=> .._issue_key);;
+            nrel_issue_key _-> (.._blocked _=> .._blocked_key);;
+        *]
+    } (* <- nrel_search_template;; *)
+};;
+@template_blocking_pairs
+<- nrel_fixed_search_strategy_template;
+=> nrel_main_idtf:
+    [Шаблон поиска пар блокирующих ошибок]
+    (*
+        <- lang_ru;;
+    *);;
+
+// ----------------------------------------------------------------------------
+// Шаблон 3. Конструкция с ролевыми отношениями и атрибутами искомой сущности:
+// ошибка, её исполнитель, статус и приоритет.
+// Фиксированные элементы: concept_bug, rrel_assignee, nrel_status,
+// nrel_priority, nrel_issue_key.
+// Переменные: .._bug, .._assignee, .._status, .._priority, .._key.
+// ----------------------------------------------------------------------------
+@template_issue_roles = {
+    rrel_init_template: {
+        rrel_template: [*
+            .._bug <-_ concept_bug;;
+            rrel_assignee _-> (.._bug _-> .._assignee);;
+            nrel_status _-> (.._bug _=> .._status);;
+            nrel_priority _-> (.._bug _=> .._priority);;
+            nrel_issue_key _-> (.._bug _=> .._key);;
+        *]
+    } (* <- nrel_search_template;; *)
+};;
+@template_issue_roles
+<- nrel_fixed_search_strategy_template;
+=> nrel_main_idtf:
+    [Шаблон поиска ошибок с исполнителем, статусом и приоритетом]
+    (*
+        <- lang_ru;;
+    *);;
+
+// ----------------------------------------------------------------------------
+// Шаблон 4. Фрагмент семантической окрестности заданного понятия-проекта,
+// включающий не менее трёх связанных sc-конструкций:
+//   1) проект является экземпляром concept_project (входной параметр);
+//   2) ошибка/задача, входящая в проект;
+//   3) спринт этой ошибки/задачи;
+//   4) статус этой ошибки/задачи;
+//   5) ключ этой ошибки/задачи.
+// Входной параметр @input_project — sc-дуга принадлежности проекта классу
+// concept_project. При подстановке конкретной дуги (concept_project -> проект)
+// переменная .._project получает конкретный проект.
+// Фиксированные элементы: concept_project, nrel_in_project, rrel_sprint,
+// nrel_status, nrel_issue_key.
+// Переменные: .._project, .._issue, .._sprint, .._status, .._key;
+// @input_project — входной параметр.
+// ----------------------------------------------------------------------------
+@template_project_neighborhood = {
+    rrel_init_template: {
+        rrel_template: [*
+            @input_project = (.._project <-_ concept_project);;
+            nrel_in_project _-> (.._issue _=> .._project);;
+            rrel_sprint _-> (.._issue _-> .._sprint);;
+            nrel_status _-> (.._issue _=> .._status);;
+            nrel_issue_key _-> (.._issue _=> .._key);;
+        *];
+        rrel_template_input_params: {
+            @input_project
+        }
+    } (* <- nrel_search_template;; *)
+};;
+@template_project_neighborhood
+<- nrel_fixed_search_strategy_template;
+=> nrel_main_idtf:
+    [Шаблон поиска семантической окрестности заданного проекта]
+    (*
+        <- lang_ru;;
+    *);;
+
+// ----------------------------------------------------------------------------
+// Шаблон 5. Составная конструкция с дополнительным условием и входным
+// параметром: все задачи и ошибки заданного проекта.
+// Входной параметр @input_project — sc-дуга принадлежности проекта классу
+// concept_project. При подстановке конкретной дуги (concept_project -> проект)
+// переменная .._project получает конкретный проект.
+// Фиксированные элементы: concept_project, concept_issue, nrel_in_project,
+// nrel_issue_key.
+// Переменные: .._project, .._issue, .._key; @input_project — входной параметр.
+// ----------------------------------------------------------------------------
+@template_issues_of_project = {
+    rrel_init_template: {
+        rrel_template: [*
+            @input_project = (.._project <-_ concept_project);;
+            .._issue <-_ concept_issue;;
+            nrel_in_project _-> (.._issue _=> .._project);;
+            nrel_issue_key _-> (.._issue _=> .._key);;
+        *];
+        rrel_template_input_params: {
+            @input_project
+        }
+    } (* <- nrel_search_template;; *)
+};;
+@template_issues_of_project
+<- nrel_fixed_search_strategy_template;
+=> nrel_main_idtf:
+    [Шаблон поиска задач и ошибок заданного проекта]
+    (*
+        <- lang_ru;;
+    *);;
+
+// ----------------------------------------------------------------------------
+// Шаблон 6. Составная конструкция с дополнительными условиями на класс,
+// статус, приоритет и наличие связи: открытые критические ошибки заданного
+// проекта, блокирующие другую ошибку.
+// Входной параметр @input_project — sc-дуга принадлежности проекта классу
+// concept_project.
+// Фиксированные элементы: concept_project, concept_bug, StatusOpen,
+// PriorityCritical, nrel_in_project, nrel_blocks, nrel_issue_key,
+// rrel_assignee.
+// Переменные: .._project, .._bug, .._assignee, .._blocked, .._key,
+// .._blocked_key.
+// ----------------------------------------------------------------------------
+@template_critical_open_blocking_bug = {
+    rrel_init_template: {
+        rrel_template: [*
+            @input_project = (.._project <-_ concept_project);;
+            .._bug <-_ concept_bug;;
+            rrel_assignee _-> (.._bug _-> .._assignee);;
+            nrel_in_project _-> (.._bug _=> .._project);;
+            nrel_status _-> (.._bug _=> StatusOpen);;
+            nrel_priority _-> (.._bug _=> PriorityCritical);;
+            nrel_blocks _-> (.._bug _=> .._blocked);;
+            nrel_issue_key _-> (.._bug _=> .._key);;
+            nrel_issue_key _-> (.._blocked _=> .._blocked_key);;
+        *];
+        rrel_template_input_params: {
+            @input_project
+        }
+    } (* <- nrel_search_template;; *)
+};;
+@template_critical_open_blocking_bug
+<- nrel_fixed_search_strategy_template;
+=> nrel_main_idtf:
+    [Шаблон поиска открытых критических ошибок проекта, блокирующих другие ошибки]
+    (*
+        <- lang_ru;;
+    *);;

@@ -235,6 +235,8 @@ Steps for installing and running the application directly on your system.
     
     This command builds the knowledge base from the `.scs` and `.gwf` files in the `knowledge-base` directory, creating the `kb.bin` directory.
 
+    Stop `sc-machine` before rebuilding. It keeps `kb.bin` open and dumps its in-memory state into it on shutdown (including elements created at runtime through sc-web or the API), which overwrites the freshly built binaries. `build_kb` refuses to run while `sc-machine` is running.
+
 ## Running ostis-system
 
 1.  **Start `sc-machine` (in a terminal):**

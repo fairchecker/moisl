@@ -1,0 +1,188 @@
+// ============================================================================
+// ПРЕДМЕТНАЯ ОБЛАСТЬ: система отслеживания ошибок и задач (вариант 70)
+// Справочные сущности: проекты, пользователи, спринты, статусы, приоритеты
+// ============================================================================
+
+// ------------------------------- Проекты -----------------------------------
+
+ProjectAlpha
+<- concept_project;
+=> nrel_main_idtf:
+    [Проект Альфа]
+    (*
+        <- lang_ru;;
+    *);;
+
+ProjectBeta
+<- concept_project;
+=> nrel_main_idtf:
+    [Проект Бета]
+    (*
+        <- lang_ru;;
+    *);;
+
+ProjectGamma
+<- concept_project;
+=> nrel_main_idtf:
+    [Проект Гамма]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_description:
+    [Проект без задач и ошибок; используется для отрицательных проверок.]
+    (*
+        <- lang_ru;;
+    *);;
+
+// ------------------------------ Пользователи -------------------------------
+
+UserIvanov
+<- concept_user;
+=> nrel_main_idtf:
+    [Иванов И.И.]
+    (*
+        <- lang_ru;;
+    *);;
+
+UserPetrova
+<- concept_user;
+=> nrel_main_idtf:
+    [Петрова П.П.]
+    (*
+        <- lang_ru;;
+    *);;
+
+UserSidorov
+<- concept_user;
+=> nrel_main_idtf:
+    [Сидоров С.С.]
+    (*
+        <- lang_ru;;
+    *);;
+
+UserKozlov
+<- concept_user;
+=> nrel_main_idtf:
+    [Козлов К.К.]
+    (*
+        <- lang_ru;;
+    *);;
+
+UserNovikov
+<- concept_user;
+=> nrel_main_idtf:
+    [Новиков Н.Н.]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_description:
+    [Пользователь без назначенных задач; используется для отрицательных проверок.]
+    (*
+        <- lang_ru;;
+    *);;
+
+// -------------------------------- Спринты ----------------------------------
+
+Sprint1
+<- concept_sprint;
+=> nrel_main_idtf:
+    [Спринт 1]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_sprint_project:
+    ProjectAlpha;;
+
+Sprint2
+<- concept_sprint;
+=> nrel_main_idtf:
+    [Спринт 2]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_sprint_project:
+    ProjectAlpha;;
+
+// -------------------------------- Статусы ----------------------------------
+
+StatusOpen
+<- concept_status;
+=> nrel_main_idtf:
+    [Открыта]
+    (*
+        <- lang_ru;;
+    *);;
+
+StatusInProgress
+<- concept_status;
+=> nrel_main_idtf:
+    [В работе]
+    (*
+        <- lang_ru;;
+    *);;
+
+StatusResolved
+<- concept_status;
+=> nrel_main_idtf:
+    [Решена]
+    (*
+        <- lang_ru;;
+    *);;
+
+StatusClosed
+<- concept_status;
+=> nrel_main_idtf:
+    [Закрыта]
+    (*
+        <- lang_ru;;
+    *);;
+
+StatusDuplicate
+<- concept_status;
+=> nrel_main_idtf:
+    [Дубликат]
+    (*
+        <- lang_ru;;
+    *);;
+
+// ------------------------------- Приоритеты --------------------------------
+
+PriorityCritical
+<- concept_priority;
+=> nrel_main_idtf:
+    [Критический]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_priority_level:
+    [4];;
+
+PriorityHigh
+<- concept_priority;
+=> nrel_main_idtf:
+    [Высокий]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_priority_level:
+    [3];;
+
+PriorityMedium
+<- concept_priority;
+=> nrel_main_idtf:
+    [Средний]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_priority_level:
+    [2];;
+
+PriorityLow
+<- concept_priority;
+=> nrel_main_idtf:
+    [Низкий]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_priority_level:
+    [1];;

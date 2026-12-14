@@ -14,6 +14,12 @@ LD_LIBRARY_PATH="$LD_LIBRARY_PATH/lib:$SC_MACHINE_PATH/lib:$PS_COMMON_LIB_PATH/l
 
 case "$1" in
   build_kb)
+    if pgrep -f "$SC_MACHINE_PATH/bin/sc-machine" >/dev/null; then
+      echo "sc-machine is running and holds kb.bin." >&2
+      echo "Stop it first (Ctrl+C in its terminal): on shutdown it dumps its in-memory state into kb.bin and would overwrite the rebuild." >&2
+      echo "Then run: $0 build_kb" >&2
+      exit 1
+    fi
     "$PROJECT_ROOT_PATH"/install/sc-machine/bin/sc-builder -i repo.path -o kb.bin --clear
     ;;
   machine)

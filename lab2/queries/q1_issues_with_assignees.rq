@@ -1,0 +1,19 @@
+PREFIX it:   <http://www.ostis.net/ontology/issue-tracking#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Информационная потребность: какие задачи и ошибки закреплены за исполнителями
+# и в каких проектах они выполняются.
+# Конструкции: SELECT, базовый графовый шаблон из связанных RDF-троек.
+SELECT ?issueKey ?title ?projectLabel ?assigneeLabel
+WHERE {
+    ?issue a it:Issue ;
+           it:issueKey ?issueKey ;
+           it:title ?title ;
+           it:inProject ?project ;
+           it:assignedTo ?assignee .
+    ?project rdfs:label ?projectLabel .
+    ?assignee rdfs:label ?assigneeLabel .
+    FILTER(LANG(?projectLabel) = "ru")
+    FILTER(LANG(?assigneeLabel) = "ru")
+}
+ORDER BY ?issueKey

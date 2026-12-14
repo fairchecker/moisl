@@ -1,0 +1,3 @@
+issueKey	title	priorityLabel	statusLabel
+OSTIS-101	"Падение при входе в систему"@ru	"Критический"@ru	"Открыта"@ru
+OSTIS-102	"Ошибка отображения профиля пользователя"@ru	"Высокий"@ru	"В работе"@ru

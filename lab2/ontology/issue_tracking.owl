@@ -1,0 +1,553 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:it="http://www.ostis.net/ontology/issue-tracking#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#reportedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:range rdf:resource="http://www.ostis.net/ontology/issue-tracking#User"/>
+    <rdfs:label xml:lang="en">reported by</rdfs:label>
+    <rdfs:label xml:lang="ru">автор</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Task203">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Task"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <it:issueKey>OSTIS-203</it:issueKey>
+    <it:title xml:lang="ru">Настроить CI-конвейер</it:title>
+    <it:description xml:lang="ru">Автоматическая сборка и запуск тестов.</it:description>
+    <it:createdOn rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-07T00:00:00</it:createdOn>
+    <it:estimateHours rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</it:estimateHours>
+    <it:inProject rdf:resource="http://www.ostis.net/ontology/issue-tracking#ProjectBeta"/>
+    <it:assignedTo rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserIvanov"/>
+    <it:reportedBy rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserSidorov"/>
+    <it:hasPriority rdf:resource="http://www.ostis.net/ontology/issue-tracking#Medium"/>
+    <it:hasStatus rdf:resource="http://www.ostis.net/ontology/issue-tracking#Closed"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Issue105">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Bug"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <it:issueKey>OSTIS-105</it:issueKey>
+    <it:title xml:lang="ru">Повторное сообщение об ошибке поиска</it:title>
+    <it:description xml:lang="ru">Дубликат ошибки OSTIS-103.</it:description>
+    <it:createdOn rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-05T00:00:00</it:createdOn>
+    <it:estimateHours rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</it:estimateHours>
+    <it:inProject rdf:resource="http://www.ostis.net/ontology/issue-tracking#ProjectBeta"/>
+    <it:reportedBy rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserNovikov"/>
+    <it:hasPriority rdf:resource="http://www.ostis.net/ontology/issue-tracking#Low"/>
+    <it:hasStatus rdf:resource="http://www.ostis.net/ontology/issue-tracking#Duplicate"/>
+    <it:duplicates rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue103"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Issue103">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Bug"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <it:issueKey>OSTIS-103</it:issueKey>
+    <it:title xml:lang="ru">Дублирование результатов поиска</it:title>
+    <it:description xml:lang="ru">Поиск возвращает одну и ту же запись несколько раз.</it:description>
+    <it:createdOn rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-03T00:00:00</it:createdOn>
+    <it:estimateHours rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</it:estimateHours>
+    <it:inProject rdf:resource="http://www.ostis.net/ontology/issue-tracking#ProjectBeta"/>
+    <it:reportedBy rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserKozlov"/>
+    <it:hasPriority rdf:resource="http://www.ostis.net/ontology/issue-tracking#Medium"/>
+    <it:hasStatus rdf:resource="http://www.ostis.net/ontology/issue-tracking#Open"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#hasPriority">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:range rdf:resource="http://www.ostis.net/ontology/issue-tracking#Priority"/>
+    <rdfs:label xml:lang="en">has priority</rdfs:label>
+    <rdfs:label xml:lang="ru">имеет приоритет</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#blocks">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:range rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <owl:inverseOf rdf:resource="http://www.ostis.net/ontology/issue-tracking#blockedBy"/>
+    <rdfs:label xml:lang="en">blocks</rdfs:label>
+    <rdfs:label xml:lang="ru">блокирует</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Issue102">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Bug"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <it:issueKey>OSTIS-102</it:issueKey>
+    <it:title xml:lang="ru">Ошибка отображения профиля пользователя</it:title>
+    <it:description xml:lang="ru">В профиле не отображаются последние изменения.</it:description>
+    <it:createdOn rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-02T00:00:00</it:createdOn>
+    <it:estimateHours rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</it:estimateHours>
+    <it:inProject rdf:resource="http://www.ostis.net/ontology/issue-tracking#ProjectAlpha"/>
+    <it:partOfSprint rdf:resource="http://www.ostis.net/ontology/issue-tracking#Sprint1"/>
+    <it:assignedTo rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserSidorov"/>
+    <it:reportedBy rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserIvanov"/>
+    <it:hasPriority rdf:resource="http://www.ostis.net/ontology/issue-tracking#High"/>
+    <it:hasStatus rdf:resource="http://www.ostis.net/ontology/issue-tracking#InProgress"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Issue101">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Bug"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <it:issueKey>OSTIS-101</it:issueKey>
+    <it:title xml:lang="ru">Падение при входе в систему</it:title>
+    <it:description xml:lang="ru">Приложение аварийно завершается после ввода корректных учётных данных.</it:description>
+    <it:createdOn rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-01T00:00:00</it:createdOn>
+    <it:dueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-10T00:00:00</it:dueDate>
+    <it:estimateHours rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.0</it:estimateHours>
+    <it:inProject rdf:resource="http://www.ostis.net/ontology/issue-tracking#ProjectAlpha"/>
+    <it:partOfSprint rdf:resource="http://www.ostis.net/ontology/issue-tracking#Sprint1"/>
+    <it:assignedTo rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserIvanov"/>
+    <it:reportedBy rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserPetrova"/>
+    <it:hasPriority rdf:resource="http://www.ostis.net/ontology/issue-tracking#Critical"/>
+    <it:hasStatus rdf:resource="http://www.ostis.net/ontology/issue-tracking#Open"/>
+    <it:blocks rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue102"/>
+    <it:hasComment rdf:resource="http://www.ostis.net/ontology/issue-tracking#Comment1"/>
+    <it:hasComment rdf:resource="http://www.ostis.net/ontology/issue-tracking#Comment2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#endDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Sprint"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">end date</rdfs:label>
+    <rdfs:label xml:lang="ru">дата окончания</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#ProjectAlpha">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Project"/>
+    <rdfs:label xml:lang="en">Project Alpha</rdfs:label>
+    <rdfs:label xml:lang="ru">Проект Альфа</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Task201">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Task"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <it:issueKey>OSTIS-201</it:issueKey>
+    <it:title xml:lang="ru">Добавить экспорт отчётов</it:title>
+    <it:description xml:lang="ru">Экспорт списка задач в CSV и PDF.</it:description>
+    <it:createdOn rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-05T00:00:00</it:createdOn>
+    <it:dueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-01T00:00:00</it:dueDate>
+    <it:estimateHours rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.0</it:estimateHours>
+    <it:inProject rdf:resource="http://www.ostis.net/ontology/issue-tracking#ProjectAlpha"/>
+    <it:partOfSprint rdf:resource="http://www.ostis.net/ontology/issue-tracking#Sprint2"/>
+    <it:assignedTo rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserKozlov"/>
+    <it:reportedBy rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserIvanov"/>
+    <it:hasPriority rdf:resource="http://www.ostis.net/ontology/issue-tracking#High"/>
+    <it:hasStatus rdf:resource="http://www.ostis.net/ontology/issue-tracking#InProgress"/>
+    <it:hasComment rdf:resource="http://www.ostis.net/ontology/issue-tracking#Comment3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#High">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Priority"/>
+    <it:priorityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</it:priorityLevel>
+    <rdfs:label xml:lang="en">High</rdfs:label>
+    <rdfs:label xml:lang="ru">Высокий</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Feature">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.ostis.net/ontology/issue-tracking#Task"/>
+    <rdfs:label xml:lang="en">Feature</rdfs:label>
+    <rdfs:label xml:lang="ru">Функциональность</rdfs:label>
+    <rdfs:comment xml:lang="en">A task that adds new functionality.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n10298bc67b1d477d9cd4472b3f9d35cfb1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n10298bc67b1d477d9cd4472b3f9d35cfb3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#relatedTo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:range rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:label xml:lang="en">related to</rdfs:label>
+    <rdfs:label xml:lang="ru">связана с</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#ProjectGamma">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Project"/>
+    <rdfs:label xml:lang="en">Project Gamma</rdfs:label>
+    <rdfs:label xml:lang="ru">Проект Гамма</rdfs:label>
+    <rdfs:comment xml:lang="en">Project without any issues; used for negative SPARQL/SC tests.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Low">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Priority"/>
+    <it:priorityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</it:priorityLevel>
+    <rdfs:label xml:lang="en">Low</rdfs:label>
+    <rdfs:label xml:lang="ru">Низкий</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Comment2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Comment"/>
+    <it:commentText xml:lang="ru">Исправление запланировано на текущий спринт.</it:commentText>
+    <it:commentAuthor rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserIvanov"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Closed">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Status"/>
+    <rdfs:label xml:lang="en">Closed</rdfs:label>
+    <rdfs:label xml:lang="ru">Закрыта</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Sprint2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Sprint"/>
+    <rdfs:label xml:lang="en">Sprint 2</rdfs:label>
+    <rdfs:label xml:lang="ru">Спринт 2</rdfs:label>
+    <it:sprintProject rdf:resource="http://www.ostis.net/ontology/issue-tracking#ProjectAlpha"/>
+    <it:startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-16T00:00:00</it:startDate>
+    <it:endDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-30T00:00:00</it:endDate>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#hasComment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:range rdf:resource="http://www.ostis.net/ontology/issue-tracking#Comment"/>
+    <rdfs:label xml:lang="en">has comment</rdfs:label>
+    <rdfs:label xml:lang="ru">имеет комментарий</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Comment1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Comment"/>
+    <it:commentText xml:lang="ru">Ошибка воспроизводится стабильно на тестовом стенде.</it:commentText>
+    <it:commentAuthor rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserPetrova"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Medium">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Priority"/>
+    <it:priorityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</it:priorityLevel>
+    <rdfs:label xml:lang="en">Medium</rdfs:label>
+    <rdfs:label xml:lang="ru">Средний</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Resolved">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Status"/>
+    <rdfs:label xml:lang="en">Resolved</rdfs:label>
+    <rdfs:label xml:lang="ru">Решена</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#UserSidorov">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#User"/>
+    <rdfs:label xml:lang="en">Sidorov S.S.</rdfs:label>
+    <rdfs:label xml:lang="ru">Сидоров С.С.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Sprint1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Sprint"/>
+    <rdfs:label xml:lang="en">Sprint 1</rdfs:label>
+    <rdfs:label xml:lang="ru">Спринт 1</rdfs:label>
+    <it:sprintProject rdf:resource="http://www.ostis.net/ontology/issue-tracking#ProjectAlpha"/>
+    <it:startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-01T00:00:00</it:startDate>
+    <it:endDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-15T00:00:00</it:endDate>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#estimateHours">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">estimate, hours</rdfs:label>
+    <rdfs:label xml:lang="ru">оценка, часы</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#UserKozlov">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#User"/>
+    <rdfs:label xml:lang="en">Kozlov K.K.</rdfs:label>
+    <rdfs:label xml:lang="ru">Козлов К.К.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Ontology">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label xml:lang="en">Ontology of the issue and task tracking domain</rdfs:label>
+    <rdfs:label xml:lang="ru">Онтология предметной области «система отслеживания ошибок и задач»</rdfs:label>
+    <rdfs:comment xml:lang="en">Owl ontology for the issue and task tracking variant of laboratory work No. 2.</rdfs:comment>
+    <rdfs:comment xml:lang="ru">OWL-онтология для варианта «система отслеживания ошибок и задач» лабораторной работы № 2.</rdfs:comment>
+    <owl:versionInfo>1.0</owl:versionInfo>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Task">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:label xml:lang="en">Task</rdfs:label>
+    <rdfs:label xml:lang="ru">Задача</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#duplicates">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:range rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:label xml:lang="en">duplicates</rdfs:label>
+    <rdfs:label xml:lang="ru">дублирует</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Open">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Status"/>
+    <rdfs:label xml:lang="en">Open</rdfs:label>
+    <rdfs:label xml:lang="ru">Открыта</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#partOfSprint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:range rdf:resource="http://www.ostis.net/ontology/issue-tracking#Sprint"/>
+    <rdfs:label xml:lang="en">part of sprint</rdfs:label>
+    <rdfs:label xml:lang="ru">входит в спринт</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#title">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:range rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"/>
+    <rdfs:label xml:lang="en">title</rdfs:label>
+    <rdfs:label xml:lang="ru">название</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#ProjectBeta">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Project"/>
+    <rdfs:label xml:lang="en">Project Beta</rdfs:label>
+    <rdfs:label xml:lang="ru">Проект Бета</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Critical">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Priority"/>
+    <it:priorityLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</it:priorityLevel>
+    <rdfs:label xml:lang="en">Critical</rdfs:label>
+    <rdfs:label xml:lang="ru">Критический</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#CriticalBug">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n10298bc67b1d477d9cd4472b3f9d35cfb1"/>
+    <rdfs:label xml:lang="en">Critical bug</rdfs:label>
+    <rdfs:label xml:lang="ru">Критическая ошибка</rdfs:label>
+    <rdfs:comment xml:lang="en">A bug whose priority is Critical; inferred by a reasoner.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Comment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Comment</rdfs:label>
+    <rdfs:label xml:lang="ru">Комментарий</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#issueKey">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">issue key</rdfs:label>
+    <rdfs:label xml:lang="ru">ключ задачи</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#createdOn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">created on</rdfs:label>
+    <rdfs:label xml:lang="ru">создана</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n10298bc67b1d477d9cd4472b3f9d35cfb2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.ostis.net/ontology/issue-tracking#hasPriority"/>
+    <owl:hasValue rdf:resource="http://www.ostis.net/ontology/issue-tracking#Critical"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Task202">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Task"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <it:issueKey>OSTIS-202</it:issueKey>
+    <it:title xml:lang="ru">Обновить документацию API</it:title>
+    <it:description xml:lang="ru">Описать новые методы работы с задачами.</it:description>
+    <it:createdOn rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-06T00:00:00</it:createdOn>
+    <it:estimateHours rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</it:estimateHours>
+    <it:inProject rdf:resource="http://www.ostis.net/ontology/issue-tracking#ProjectAlpha"/>
+    <it:partOfSprint rdf:resource="http://www.ostis.net/ontology/issue-tracking#Sprint2"/>
+    <it:reportedBy rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserIvanov"/>
+    <it:hasPriority rdf:resource="http://www.ostis.net/ontology/issue-tracking#Low"/>
+    <it:hasStatus rdf:resource="http://www.ostis.net/ontology/issue-tracking#Open"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#assignedTo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:range rdf:resource="http://www.ostis.net/ontology/issue-tracking#User"/>
+    <rdfs:label xml:lang="en">assigned to</rdfs:label>
+    <rdfs:label xml:lang="ru">назначен на</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Feature301">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Feature"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Task"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <it:issueKey>OSTIS-301</it:issueKey>
+    <it:title xml:lang="ru">Тёмная тема интерфейса</it:title>
+    <it:description xml:lang="ru">Добавить переключатель светлой и тёмной темы.</it:description>
+    <it:createdOn rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-08T00:00:00</it:createdOn>
+    <it:estimateHours rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</it:estimateHours>
+    <it:inProject rdf:resource="http://www.ostis.net/ontology/issue-tracking#ProjectAlpha"/>
+    <it:partOfSprint rdf:resource="http://www.ostis.net/ontology/issue-tracking#Sprint2"/>
+    <it:assignedTo rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserPetrova"/>
+    <it:reportedBy rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserKozlov"/>
+    <it:hasPriority rdf:resource="http://www.ostis.net/ontology/issue-tracking#Medium"/>
+    <it:hasStatus rdf:resource="http://www.ostis.net/ontology/issue-tracking#Open"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#startDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Sprint"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">start date</rdfs:label>
+    <rdfs:label xml:lang="ru">дата начала</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Status">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Status</rdfs:label>
+    <rdfs:label xml:lang="ru">Статус</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#blockedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:range rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:label xml:lang="en">blocked by</rdfs:label>
+    <rdfs:label xml:lang="ru">блокируется</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#commentAuthor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Comment"/>
+    <rdfs:range rdf:resource="http://www.ostis.net/ontology/issue-tracking#User"/>
+    <rdfs:label xml:lang="en">comment author</rdfs:label>
+    <rdfs:label xml:lang="ru">автор комментария</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#description">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:range rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"/>
+    <rdfs:label xml:lang="en">description</rdfs:label>
+    <rdfs:label xml:lang="ru">описание</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#UserPetrova">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#User"/>
+    <rdfs:label xml:lang="en">Petrova P.P.</rdfs:label>
+    <rdfs:label xml:lang="ru">Петрова П.П.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Sprint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Sprint</rdfs:label>
+    <rdfs:label xml:lang="ru">Спринт</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#UserNovikov">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#User"/>
+    <rdfs:label xml:lang="en">Novikov N.N.</rdfs:label>
+    <rdfs:label xml:lang="ru">Новиков Н.Н.</rdfs:label>
+    <rdfs:comment xml:lang="en">User without any assigned issues; used for negative tests.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#InProgress">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Status"/>
+    <rdfs:label xml:lang="en">In progress</rdfs:label>
+    <rdfs:label xml:lang="ru">В работе</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Issue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Issue</rdfs:label>
+    <rdfs:label xml:lang="ru">Задача/проблема</rdfs:label>
+    <rdfs:comment xml:lang="en">A tracked unit of work or defect.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#sprintProject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Sprint"/>
+    <rdfs:range rdf:resource="http://www.ostis.net/ontology/issue-tracking#Project"/>
+    <rdfs:label xml:lang="en">sprint project</rdfs:label>
+    <rdfs:label xml:lang="ru">проект спринта</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Priority">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Priority</rdfs:label>
+    <rdfs:label xml:lang="ru">Приоритет</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Issue104">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Bug"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <it:issueKey>OSTIS-104</it:issueKey>
+    <it:title xml:lang="ru">Утечка памяти в фоновом процессе</it:title>
+    <it:description xml:lang="ru">Потребление памяти растёт после длительной работы.</it:description>
+    <it:createdOn rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-04T00:00:00</it:createdOn>
+    <it:dueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-20T00:00:00</it:dueDate>
+    <it:estimateHours rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</it:estimateHours>
+    <it:inProject rdf:resource="http://www.ostis.net/ontology/issue-tracking#ProjectBeta"/>
+    <it:assignedTo rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserPetrova"/>
+    <it:reportedBy rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserSidorov"/>
+    <it:hasPriority rdf:resource="http://www.ostis.net/ontology/issue-tracking#Critical"/>
+    <it:hasStatus rdf:resource="http://www.ostis.net/ontology/issue-tracking#Resolved"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Bug">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <owl:disjointWith rdf:resource="http://www.ostis.net/ontology/issue-tracking#Task"/>
+    <rdfs:label xml:lang="en">Bug</rdfs:label>
+    <rdfs:label xml:lang="ru">Ошибка</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#commentText">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Comment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"/>
+    <rdfs:label xml:lang="en">comment text</rdfs:label>
+    <rdfs:label xml:lang="ru">текст комментария</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Comment3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Comment"/>
+    <it:commentText xml:lang="ru">Макет отчёта согласован с заказчиком.</it:commentText>
+    <it:commentAuthor rdf:resource="http://www.ostis.net/ontology/issue-tracking#UserKozlov"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#inProject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:range rdf:resource="http://www.ostis.net/ontology/issue-tracking#Project"/>
+    <rdfs:label xml:lang="en">in project</rdfs:label>
+    <rdfs:label xml:lang="ru">входит в проект</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#UserIvanov">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#User"/>
+    <rdfs:label xml:lang="en">Ivanov I.I.</rdfs:label>
+    <rdfs:label xml:lang="ru">Иванов И.И.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#dueDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">due date</rdfs:label>
+    <rdfs:label xml:lang="ru">срок</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n10298bc67b1d477d9cd4472b3f9d35cfb4">
+    <rdf:first rdf:nodeID="n10298bc67b1d477d9cd4472b3f9d35cfb2"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#User">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">User</rdfs:label>
+    <rdfs:label xml:lang="ru">Пользователь</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Duplicate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.ostis.net/ontology/issue-tracking#Status"/>
+    <rdfs:label xml:lang="en">Duplicate</rdfs:label>
+    <rdfs:label xml:lang="ru">Дубликат</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#hasStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Issue"/>
+    <rdfs:range rdf:resource="http://www.ostis.net/ontology/issue-tracking#Status"/>
+    <rdfs:label xml:lang="en">has status</rdfs:label>
+    <rdfs:label xml:lang="ru">имеет статус</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#priorityLevel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://www.ostis.net/ontology/issue-tracking#Priority"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">priority level</rdfs:label>
+    <rdfs:label xml:lang="ru">уровень приоритета</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n10298bc67b1d477d9cd4472b3f9d35cfb3">
+    <rdf:first rdf:resource="http://www.ostis.net/ontology/issue-tracking#Bug"/>
+    <rdf:rest rdf:nodeID="n10298bc67b1d477d9cd4472b3f9d35cfb4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.ostis.net/ontology/issue-tracking#Project">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Project</rdfs:label>
+    <rdfs:label xml:lang="ru">Проект</rdfs:label>
+  </rdf:Description>
+</rdf:RDF>

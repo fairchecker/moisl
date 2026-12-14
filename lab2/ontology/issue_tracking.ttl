@@ -1,0 +1,407 @@
+@prefix it:   <http://www.ostis.net/ontology/issue-tracking#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+it:Ontology a owl:Ontology ;
+    rdfs:label "Ontology of the issue and task tracking domain"@en ,
+               "Онтология предметной области «система отслеживания ошибок и задач»"@ru ;
+    rdfs:comment "Owl ontology for the issue and task tracking variant of laboratory work No. 2."@en ,
+                 "OWL-онтология для варианта «система отслеживания ошибок и задач» лабораторной работы № 2."@ru ;
+    owl:versionInfo "1.0" .
+
+############################################################
+# Classes
+############################################################
+
+it:Issue a owl:Class ;
+    rdfs:label "Issue"@en , "Задача/проблема"@ru ;
+    rdfs:comment "A tracked unit of work or defect."@en .
+
+it:Bug a owl:Class ;
+    rdfs:subClassOf it:Issue ;
+    owl:disjointWith it:Task ;
+    rdfs:label "Bug"@en , "Ошибка"@ru .
+
+it:Task a owl:Class ;
+    rdfs:subClassOf it:Issue ;
+    rdfs:label "Task"@en , "Задача"@ru .
+
+it:Feature a owl:Class ;
+    rdfs:subClassOf it:Task ;
+    rdfs:label "Feature"@en , "Функциональность"@ru ;
+    rdfs:comment "A task that adds new functionality."@en .
+
+it:CriticalBug a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            it:Bug
+            [ a owl:Restriction ;
+              owl:onProperty it:hasPriority ;
+              owl:hasValue it:Critical ]
+        )
+    ] ;
+    rdfs:label "Critical bug"@en , "Критическая ошибка"@ru ;
+    rdfs:comment "A bug whose priority is Critical; inferred by a reasoner."@en .
+
+it:Project a owl:Class ;
+    rdfs:label "Project"@en , "Проект"@ru .
+
+it:User a owl:Class ;
+    rdfs:label "User"@en , "Пользователь"@ru .
+
+it:Sprint a owl:Class ;
+    rdfs:label "Sprint"@en , "Спринт"@ru .
+
+it:Comment a owl:Class ;
+    rdfs:label "Comment"@en , "Комментарий"@ru .
+
+it:Priority a owl:Class ;
+    rdfs:label "Priority"@en , "Приоритет"@ru .
+
+it:Status a owl:Class ;
+    rdfs:label "Status"@en , "Статус"@ru .
+
+############################################################
+# Object properties
+############################################################
+
+it:assignedTo a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain it:Issue ;
+    rdfs:range it:User ;
+    rdfs:label "assigned to"@en , "назначен на"@ru .
+
+it:reportedBy a owl:ObjectProperty ;
+    rdfs:domain it:Issue ;
+    rdfs:range it:User ;
+    rdfs:label "reported by"@en , "автор"@ru .
+
+it:inProject a owl:ObjectProperty ;
+    rdfs:domain it:Issue ;
+    rdfs:range it:Project ;
+    rdfs:label "in project"@en , "входит в проект"@ru .
+
+it:partOfSprint a owl:ObjectProperty ;
+    rdfs:domain it:Issue ;
+    rdfs:range it:Sprint ;
+    rdfs:label "part of sprint"@en , "входит в спринт"@ru .
+
+it:hasStatus a owl:ObjectProperty ;
+    rdfs:domain it:Issue ;
+    rdfs:range it:Status ;
+    rdfs:label "has status"@en , "имеет статус"@ru .
+
+it:hasPriority a owl:ObjectProperty ;
+    rdfs:domain it:Issue ;
+    rdfs:range it:Priority ;
+    rdfs:label "has priority"@en , "имеет приоритет"@ru .
+
+it:blocks a owl:ObjectProperty ;
+    rdfs:domain it:Issue ;
+    rdfs:range it:Issue ;
+    owl:inverseOf it:blockedBy ;
+    rdfs:label "blocks"@en , "блокирует"@ru .
+
+it:blockedBy a owl:ObjectProperty ;
+    rdfs:domain it:Issue ;
+    rdfs:range it:Issue ;
+    rdfs:label "blocked by"@en , "блокируется"@ru .
+
+it:duplicates a owl:ObjectProperty ;
+    rdfs:domain it:Issue ;
+    rdfs:range it:Issue ;
+    rdfs:label "duplicates"@en , "дублирует"@ru .
+
+it:relatedTo a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:domain it:Issue ;
+    rdfs:range it:Issue ;
+    rdfs:label "related to"@en , "связана с"@ru .
+
+it:hasComment a owl:ObjectProperty ;
+    rdfs:domain it:Issue ;
+    rdfs:range it:Comment ;
+    rdfs:label "has comment"@en , "имеет комментарий"@ru .
+
+it:commentAuthor a owl:ObjectProperty ;
+    rdfs:domain it:Comment ;
+    rdfs:range it:User ;
+    rdfs:label "comment author"@en , "автор комментария"@ru .
+
+it:sprintProject a owl:ObjectProperty ;
+    rdfs:domain it:Sprint ;
+    rdfs:range it:Project ;
+    rdfs:label "sprint project"@en , "проект спринта"@ru .
+
+############################################################
+# Data properties
+############################################################
+
+it:issueKey a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain it:Issue ;
+    rdfs:range xsd:string ;
+    rdfs:label "issue key"@en , "ключ задачи"@ru .
+
+it:title a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain it:Issue ;
+    rdfs:range rdf:langString ;
+    rdfs:label "title"@en , "название"@ru .
+
+it:description a owl:DatatypeProperty ;
+    rdfs:domain it:Issue ;
+    rdfs:range rdf:langString ;
+    rdfs:label "description"@en , "описание"@ru .
+
+it:createdOn a owl:DatatypeProperty ;
+    rdfs:domain it:Issue ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "created on"@en , "создана"@ru .
+
+it:dueDate a owl:DatatypeProperty ;
+    rdfs:domain it:Issue ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "due date"@en , "срок"@ru .
+
+it:estimateHours a owl:DatatypeProperty ;
+    rdfs:domain it:Issue ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "estimate, hours"@en , "оценка, часы"@ru .
+
+it:priorityLevel a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain it:Priority ;
+    rdfs:range xsd:integer ;
+    rdfs:label "priority level"@en , "уровень приоритета"@ru .
+
+it:commentText a owl:DatatypeProperty ;
+    rdfs:domain it:Comment ;
+    rdfs:range rdf:langString ;
+    rdfs:label "comment text"@en , "текст комментария"@ru .
+
+it:startDate a owl:DatatypeProperty ;
+    rdfs:domain it:Sprint ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "start date"@en , "дата начала"@ru .
+
+it:endDate a owl:DatatypeProperty ;
+    rdfs:domain it:Sprint ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "end date"@en , "дата окончания"@ru .
+
+############################################################
+# Reference individuals: priorities and statuses
+############################################################
+
+it:Critical a owl:NamedIndividual , it:Priority ;
+    it:priorityLevel 4 ;
+    rdfs:label "Critical"@en , "Критический"@ru .
+
+it:High a owl:NamedIndividual , it:Priority ;
+    it:priorityLevel 3 ;
+    rdfs:label "High"@en , "Высокий"@ru .
+
+it:Medium a owl:NamedIndividual , it:Priority ;
+    it:priorityLevel 2 ;
+    rdfs:label "Medium"@en , "Средний"@ru .
+
+it:Low a owl:NamedIndividual , it:Priority ;
+    it:priorityLevel 1 ;
+    rdfs:label "Low"@en , "Низкий"@ru .
+
+it:Open a owl:NamedIndividual , it:Status ;
+    rdfs:label "Open"@en , "Открыта"@ru .
+
+it:InProgress a owl:NamedIndividual , it:Status ;
+    rdfs:label "In progress"@en , "В работе"@ru .
+
+it:Resolved a owl:NamedIndividual , it:Status ;
+    rdfs:label "Resolved"@en , "Решена"@ru .
+
+it:Closed a owl:NamedIndividual , it:Status ;
+    rdfs:label "Closed"@en , "Закрыта"@ru .
+
+it:Duplicate a owl:NamedIndividual , it:Status ;
+    rdfs:label "Duplicate"@en , "Дубликат"@ru .
+
+############################################################
+# Projects and users
+############################################################
+
+it:ProjectAlpha a owl:NamedIndividual , it:Project ;
+    rdfs:label "Project Alpha"@en , "Проект Альфа"@ru .
+
+it:ProjectBeta a owl:NamedIndividual , it:Project ;
+    rdfs:label "Project Beta"@en , "Проект Бета"@ru .
+
+it:ProjectGamma a owl:NamedIndividual , it:Project ;
+    rdfs:label "Project Gamma"@en , "Проект Гамма"@ru ;
+    rdfs:comment "Project without any issues; used for negative SPARQL/SC tests."@en .
+
+it:UserIvanov a owl:NamedIndividual , it:User ;
+    rdfs:label "Ivanov I.I."@en , "Иванов И.И."@ru .
+
+it:UserPetrova a owl:NamedIndividual , it:User ;
+    rdfs:label "Petrova P.P."@en , "Петрова П.П."@ru .
+
+it:UserSidorov a owl:NamedIndividual , it:User ;
+    rdfs:label "Sidorov S.S."@en , "Сидоров С.С."@ru .
+
+it:UserKozlov a owl:NamedIndividual , it:User ;
+    rdfs:label "Kozlov K.K."@en , "Козлов К.К."@ru .
+
+it:UserNovikov a owl:NamedIndividual , it:User ;
+    rdfs:label "Novikov N.N."@en , "Новиков Н.Н."@ru ;
+    rdfs:comment "User without any assigned issues; used for negative tests."@en .
+
+############################################################
+# Sprints
+############################################################
+
+it:Sprint1 a owl:NamedIndividual , it:Sprint ;
+    rdfs:label "Sprint 1"@en , "Спринт 1"@ru ;
+    it:sprintProject it:ProjectAlpha ;
+    it:startDate "2026-11-01T00:00:00"^^xsd:dateTime ;
+    it:endDate "2026-11-15T00:00:00"^^xsd:dateTime .
+
+it:Sprint2 a owl:NamedIndividual , it:Sprint ;
+    rdfs:label "Sprint 2"@en , "Спринт 2"@ru ;
+    it:sprintProject it:ProjectAlpha ;
+    it:startDate "2026-11-16T00:00:00"^^xsd:dateTime ;
+    it:endDate "2026-11-30T00:00:00"^^xsd:dateTime .
+
+############################################################
+# Issues
+############################################################
+
+it:Issue101 a owl:NamedIndividual , it:Bug , it:Issue ;
+    it:issueKey "OSTIS-101" ;
+    it:title "Падение при входе в систему"@ru ;
+    it:description "Приложение аварийно завершается после ввода корректных учётных данных."@ru ;
+    it:createdOn "2026-11-01T00:00:00"^^xsd:dateTime ;
+    it:dueDate "2026-11-10T00:00:00"^^xsd:dateTime ;
+    it:estimateHours 8.0 ;
+    it:inProject it:ProjectAlpha ;
+    it:partOfSprint it:Sprint1 ;
+    it:assignedTo it:UserIvanov ;
+    it:reportedBy it:UserPetrova ;
+    it:hasPriority it:Critical ;
+    it:hasStatus it:Open ;
+    it:blocks it:Issue102 ;
+    it:hasComment it:Comment1 , it:Comment2 .
+
+it:Issue102 a owl:NamedIndividual , it:Bug , it:Issue ;
+    it:issueKey "OSTIS-102" ;
+    it:title "Ошибка отображения профиля пользователя"@ru ;
+    it:description "В профиле не отображаются последние изменения."@ru ;
+    it:createdOn "2026-11-02T00:00:00"^^xsd:dateTime ;
+    it:estimateHours 5.0 ;
+    it:inProject it:ProjectAlpha ;
+    it:partOfSprint it:Sprint1 ;
+    it:assignedTo it:UserSidorov ;
+    it:reportedBy it:UserIvanov ;
+    it:hasPriority it:High ;
+    it:hasStatus it:InProgress .
+
+it:Issue103 a owl:NamedIndividual , it:Bug , it:Issue ;
+    it:issueKey "OSTIS-103" ;
+    it:title "Дублирование результатов поиска"@ru ;
+    it:description "Поиск возвращает одну и ту же запись несколько раз."@ru ;
+    it:createdOn "2026-11-03T00:00:00"^^xsd:dateTime ;
+    it:estimateHours 3.0 ;
+    it:inProject it:ProjectBeta ;
+    it:reportedBy it:UserKozlov ;
+    it:hasPriority it:Medium ;
+    it:hasStatus it:Open .
+
+it:Issue104 a owl:NamedIndividual , it:Bug , it:Issue ;
+    it:issueKey "OSTIS-104" ;
+    it:title "Утечка памяти в фоновом процессе"@ru ;
+    it:description "Потребление памяти растёт после длительной работы."@ru ;
+    it:createdOn "2026-11-04T00:00:00"^^xsd:dateTime ;
+    it:dueDate "2026-11-20T00:00:00"^^xsd:dateTime ;
+    it:estimateHours 5.0 ;
+    it:inProject it:ProjectBeta ;
+    it:assignedTo it:UserPetrova ;
+    it:reportedBy it:UserSidorov ;
+    it:hasPriority it:Critical ;
+    it:hasStatus it:Resolved .
+
+it:Issue105 a owl:NamedIndividual , it:Bug , it:Issue ;
+    it:issueKey "OSTIS-105" ;
+    it:title "Повторное сообщение об ошибке поиска"@ru ;
+    it:description "Дубликат ошибки OSTIS-103."@ru ;
+    it:createdOn "2026-11-05T00:00:00"^^xsd:dateTime ;
+    it:estimateHours 1.0 ;
+    it:inProject it:ProjectBeta ;
+    it:reportedBy it:UserNovikov ;
+    it:hasPriority it:Low ;
+    it:hasStatus it:Duplicate ;
+    it:duplicates it:Issue103 .
+
+it:Task201 a owl:NamedIndividual , it:Task , it:Issue ;
+    it:issueKey "OSTIS-201" ;
+    it:title "Добавить экспорт отчётов"@ru ;
+    it:description "Экспорт списка задач в CSV и PDF."@ru ;
+    it:createdOn "2026-11-05T00:00:00"^^xsd:dateTime ;
+    it:dueDate "2026-12-01T00:00:00"^^xsd:dateTime ;
+    it:estimateHours 16.0 ;
+    it:inProject it:ProjectAlpha ;
+    it:partOfSprint it:Sprint2 ;
+    it:assignedTo it:UserKozlov ;
+    it:reportedBy it:UserIvanov ;
+    it:hasPriority it:High ;
+    it:hasStatus it:InProgress ;
+    it:hasComment it:Comment3 .
+
+it:Task202 a owl:NamedIndividual , it:Task , it:Issue ;
+    it:issueKey "OSTIS-202" ;
+    it:title "Обновить документацию API"@ru ;
+    it:description "Описать новые методы работы с задачами."@ru ;
+    it:createdOn "2026-11-06T00:00:00"^^xsd:dateTime ;
+    it:estimateHours 4.0 ;
+    it:inProject it:ProjectAlpha ;
+    it:partOfSprint it:Sprint2 ;
+    it:reportedBy it:UserIvanov ;
+    it:hasPriority it:Low ;
+    it:hasStatus it:Open .
+
+it:Task203 a owl:NamedIndividual , it:Task , it:Issue ;
+    it:issueKey "OSTIS-203" ;
+    it:title "Настроить CI-конвейер"@ru ;
+    it:description "Автоматическая сборка и запуск тестов."@ru ;
+    it:createdOn "2026-11-07T00:00:00"^^xsd:dateTime ;
+    it:estimateHours 6.0 ;
+    it:inProject it:ProjectBeta ;
+    it:assignedTo it:UserIvanov ;
+    it:reportedBy it:UserSidorov ;
+    it:hasPriority it:Medium ;
+    it:hasStatus it:Closed .
+
+it:Feature301 a owl:NamedIndividual , it:Feature , it:Task , it:Issue ;
+    it:issueKey "OSTIS-301" ;
+    it:title "Тёмная тема интерфейса"@ru ;
+    it:description "Добавить переключатель светлой и тёмной темы."@ru ;
+    it:createdOn "2026-11-08T00:00:00"^^xsd:dateTime ;
+    it:estimateHours 10.0 ;
+    it:inProject it:ProjectAlpha ;
+    it:partOfSprint it:Sprint2 ;
+    it:assignedTo it:UserPetrova ;
+    it:reportedBy it:UserKozlov ;
+    it:hasPriority it:Medium ;
+    it:hasStatus it:Open .
+
+############################################################
+# Comments
+############################################################
+
+it:Comment1 a owl:NamedIndividual , it:Comment ;
+    it:commentText "Ошибка воспроизводится стабильно на тестовом стенде."@ru ;
+    it:commentAuthor it:UserPetrova .
+
+it:Comment2 a owl:NamedIndividual , it:Comment ;
+    it:commentText "Исправление запланировано на текущий спринт."@ru ;
+    it:commentAuthor it:UserIvanov .
+
+it:Comment3 a owl:NamedIndividual , it:Comment ;
+    it:commentText "Макет отчёта согласован с заказчиком."@ru ;
+    it:commentAuthor it:UserKozlov .

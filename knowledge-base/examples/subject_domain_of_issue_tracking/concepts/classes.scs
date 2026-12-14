@@ -1,0 +1,114 @@
+// ============================================================================
+// ПРЕДМЕТНАЯ ОБЛАСТЬ: система отслеживания ошибок и задач (вариант 70)
+// Классы понятий
+// ============================================================================
+
+concept_issue
+<- sc_node_class;
+=> nrel_main_idtf:
+    [задача или ошибка]
+    (*
+        <- lang_ru;;
+    *);
+<= nrel_inclusion:
+    concept_set;;
+
+concept_bug
+<- sc_node_class;
+=> nrel_main_idtf:
+    [ошибка]
+    (*
+        <- lang_ru;;
+    *);
+<= nrel_inclusion:
+    concept_issue;;
+
+concept_task
+<- sc_node_class;
+=> nrel_main_idtf:
+    [задача]
+    (*
+        <- lang_ru;;
+    *);
+<= nrel_inclusion:
+    concept_issue;;
+
+concept_feature
+<- sc_node_class;
+=> nrel_main_idtf:
+    [функциональная возможность]
+    (*
+        <- lang_ru;;
+    *);
+<= nrel_inclusion:
+    concept_task;;
+
+concept_critical_bug
+<- sc_node_class;
+=> nrel_main_idtf:
+    [критическая ошибка]
+    (*
+        <- lang_ru;;
+    *);
+<= nrel_inclusion:
+    concept_bug;;
+
+concept_project
+<- sc_node_class;
+=> nrel_main_idtf:
+    [проект]
+    (*
+        <- lang_ru;;
+    *);
+<= nrel_inclusion:
+    concept_set;;
+
+concept_user
+<- sc_node_class;
+=> nrel_main_idtf:
+    [пользователь]
+    (*
+        <- lang_ru;;
+    *);
+<= nrel_inclusion:
+    concept_human;;
+
+concept_sprint
+<- sc_node_class;
+=> nrel_main_idtf:
+    [спринт]
+    (*
+        <- lang_ru;;
+    *);
+<= nrel_inclusion:
+    concept_set;;
+
+concept_comment
+<- sc_node_class;
+=> nrel_main_idtf:
+    [комментарий]
+    (*
+        <- lang_ru;;
+    *);
+<= nrel_inclusion:
+    concept_set;;
+
+concept_priority
+<- sc_node_class;
+=> nrel_main_idtf:
+    [приоритет]
+    (*
+        <- lang_ru;;
+    *);
+<= nrel_inclusion:
+    concept_set;;
+
+concept_status
+<- sc_node_class;
+=> nrel_main_idtf:
+    [статус]
+    (*
+        <- lang_ru;;
+    *);
+<= nrel_inclusion:
+    concept_set;;

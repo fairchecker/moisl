@@ -1,0 +1,19 @@
+PREFIX it:   <http://www.ostis.net/ontology/issue-tracking#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Информационная потребность: сводка по проектам — количество задач,
+# суммарная и средняя оценка трудозатрат.
+# Конструкции: COUNT, SUM, AVG, GROUP BY, HAVING.
+SELECT ?projectLabel (COUNT(?issue) AS ?issueCount)
+       (SUM(?estimate) AS ?totalHours)
+       (AVG(?estimate) AS ?averageHours)
+WHERE {
+    ?issue a it:Issue ;
+           it:inProject ?project .
+    ?project rdfs:label ?projectLabel .
+    FILTER(LANG(?projectLabel) = "ru")
+    OPTIONAL { ?issue it:estimateHours ?estimate }
+}
+GROUP BY ?project ?projectLabel
+HAVING (COUNT(?issue) >= 2)
+ORDER BY DESC(?issueCount) ?projectLabel

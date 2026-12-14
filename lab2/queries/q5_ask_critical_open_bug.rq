@@ -1,0 +1,11 @@
+PREFIX it: <http://www.ostis.net/ontology/issue-tracking#>
+
+# Информационная потребность: существует ли открытая критическая ошибка
+# в проекте Alpha.
+# Конструкции: ASK.
+ASK {
+    ?bug a it:Bug ;
+         it:inProject it:ProjectAlpha ;
+         it:hasPriority it:Critical ;
+         it:hasStatus it:Open .
+}
